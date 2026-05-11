@@ -1,3 +1,16 @@
+Funcion promedio = calcularPromedio(temp_dia Por Referencia, cant_dias)
+    // Declarar variables 
+    Definir total Como Real
+    Definir i Como Entero
+    total = 0
+    // Estructura de recorrido 
+    Para i = 1 Hasta cant_dias Hacer
+        total = total + temp_dia[i]
+    FinPara
+    // Cálculo del resultado
+    promedio = total / cant_dias
+FinFuncion
+
 Funcion agregar_promedio_en_meses(meses, mes, promedio)
     Segun mes Hacer
         1:
@@ -27,8 +40,7 @@ Funcion agregar_promedio_en_meses(meses, mes, promedio)
     Fin Segun
 FinFuncion
 
-
-Algoritmo calcularPromedio
+Algoritmo temperaturas_meses
 		
 	// Escribir "Digite el valor del mes con un número entero (Enero = 1, Febrero = 2...., Diciembre = 12)"
 	// Leer mes
@@ -39,6 +51,20 @@ Algoritmo calcularPromedio
 	// FinMientras
 	
 	Dimension meses[12]
+	Dimension temp_dia[31]
+	Dimension nombre_meses[12]
+	nombre_meses[1] = "Enero"
+	nombre_meses[2] = "Febrero"
+	nombre_meses[3] = "Marzo"
+	nombre_meses[4] = "Abril"
+	nombre_meses[5] = "Mayo"
+	nombre_meses[6] = "Junio"
+	nombre_meses[7] = "Julio"
+	nombre_meses[8] = "Agosto"
+	nombre_meses[9] = "Septiembre"
+	nombre_meses[10] = "Octubre"
+	nombre_meses[11] = "Noviembre"
+	nombre_meses[12] = "Diciembre"
 	
 	// Variables
 	cont = 1;
@@ -55,43 +81,39 @@ Algoritmo calcularPromedio
 		Segun cont Hacer
 			1, 3, 5, 7, 8, 10, 12:
 				Repetir
-					temp_dia = Azar(45)
-					total = total + temp_dia
-					Escribir "La temperatura del día ", dia, " fue de: ", temp_dia
+					temp_dia[dia] = Azar(45)
+					Escribir "La temperatura del día ", dia, " fue de: ", temp_dia[dia]
 					dia = dia + 1
 				Hasta Que dia > 31
-				promedio = total / 31
+				promedio = calcularPromedio(temp_dia, 31)
 			4, 6, 9, 11:
 				Repetir
-					temp_dia = Azar(45)
-					total = total + temp_dia
-					Escribir "La temperatura del día ", dia, " fue de: ", temp_dia
+					temp_dia[dia] = Azar(45)
+					Escribir "La temperatura del día ", dia, " fue de: ", temp_dia[dia]
 					dia = dia + 1
 				Hasta Que dia > 30
-				promedio = total / 30
+				promedio = calcularPromedio(temp_dia, 30)
 			2:
 				Escribir "¿Es año bisiesto? Si = 1, No = 2"
 				Leer es_bisiesto
 				Si es_bisiesto == 1 Entonces
 					Repetir
-						temp_dia = Azar(45)
-						total = total + temp_dia
-						Escribir "La temperatura del día ", dia, " fue de: ", temp_dia
+						temp_dia[dia] = Azar(45)
+						Escribir "La temperatura del día ", dia, " fue de: ", temp_dia[dia]
 						dia = dia + 1
 					Hasta Que dia > 29
-					promedio = total / 29
+					promedio = calcularPromedio(temp_dia, 29)
 				SiNo
 					Repetir
-						temp_dia = Azar(45)
-						total = total + temp_dia
-						Escribir "La temperatura del día ", dia, " fue de: ", temp_dia
+						temp_dia[dia] = Azar(45)
+						Escribir "La temperatura del día ", dia, " fue de: ", temp_dia[dia]
 						dia = dia + 1
 					Hasta Que dia > 28
-					promedio = total / 28
+					promedio = calcularPromedio(temp_dia, 28)
 				FinSi
 		FinSegun
 		
-		Escribir "La temperatura promedio del mes fue de: ", promedio
+		Escribir "La temperatura promedio del mes fue de: ", Trunc(promedio*100)/100
 		agregar_promedio_en_meses(meses, cont, promedio)
 		
 		// Reiniciar para el siguiente mes
@@ -101,7 +123,8 @@ Algoritmo calcularPromedio
 		
 	Hasta Que cont > 12
 		
-		// Ordenamiento por Seleccion (de MAYOR a MENOR)
+	// Ordenamiento por Seleccion (de MAYOR a MENOR)
+		Definir aux_nombre Como Cadena
 		Para i = 1 Hasta 11 Hacer
 			posMayor = i
 			Para j = i + 1 Hasta 12 Hacer
@@ -113,13 +136,17 @@ Algoritmo calcularPromedio
 				aux = meses[i]
 				meses[i] = meses[posMayor]
 				meses[posMayor] = aux
+				// Intercambio de nombres
+				aux_nombre = nombre_meses[i]
+				nombre_meses[i] = nombre_meses[posMayor]
+				nombre_meses[posMayor] = aux_nombre
 			FinSi
 		FinPara
 		
 		// Imprimir de mayor a menor
 		Escribir "Meses ordenados decrecientemente segun las temperaturas:"
 		Para i = 1 Hasta 12 Hacer
-			Escribir meses[i]
+			Escribir nombre_meses[i], ": ", Trunc(meses[i]*100)/100
 		FinPara
 		
 FinAlgoritmo
